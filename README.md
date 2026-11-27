@@ -11,9 +11,11 @@ Waktu: 45 Menit | Topik: Domain 1 - Security & Risk Management
 📋 Langkah-Langkah Pengerjaan <br >
 Langkah 1: Persiapan Lingkungan Kerja <br >
 Buka Web Terminal (http://103.89.3.71:7681) <br >
+
 Langkah 2: Analisis Skenario Risiko <br >
 Baca skenario risiko yang diberikan: <br >
     cat /home/ctf-lab/day1/risk_scenario.txt <br >
+
 Langkah 3: Hitung Risiko (Kerjakan Manual di Kertas/Spreadsheet) <br >
 Gunakan rumus berikut: <br >
 
@@ -44,12 +46,16 @@ Waktu: 60 Menit | Topik: Domain 2 - Asset Security & Domain 3 - Security Archite
 
 📋 Langkah-Langkah Pengerjaan <br >
 Langkah 1: Persiapan <br >
+
 Langkah 2: Verifikasi Integritas Data (Hashing) <br >
 Pertanyaan: Apakah hash yang Anda hitung sama dengan hash di data_hash.txt? <br >
+
 Langkah 3: Demonstrasi Avalanche Effect <br >
 Pengamatan: Bandingkan hash asli vs hash modifikasi. Meskipun hanya 1 spasi yang ditambah, hash berubah total! Ini disebut Avalanche Effect. <br >
+
 Langkah 4: Dekripsi File Rahasia <br >
 File secret.enc terenkripsi dengan AES-256-CBC. password: bootcamp2026 <br >
+
 Langkah 5: Eksperimen Enkripsi Mandiri <br >
 📝 Pertanyaan Refleksi <br >
 
@@ -74,6 +80,7 @@ Catat hasil: <br >
     Apakah ada kerentanan yang terdeteksi?
 
 Langkah 2: Analisis Traffic HTTP (Cleartext) <br >
+
 Langkah 3: Demonstrasi HTTP vs HTTPS (Live Demo) <br >
 Buka 2 tab browser baru: <br >
 
@@ -91,12 +98,14 @@ Di Web Terminal, coba capture traffic: <br >
     # Tekan Ctrl+C untuk menghentikan capture
 
 Pengamatan: Anda akan melihat username dan password dalam bentuk teks biasa! <br >
+
 Langkah 4: Scan Kerentanan dengan Nmap NSE <br >
     # Scan dengan script NSE untuk deteksi kerentanan <br >
     nmap -sV --script=vuln 103.89.3.71 -p 8080 <br >
     
     # Scan khusus untuk SQL Injection 
     nmap -p 8080 --script=http-sql-injection 103.89.3.71
+
 Langkah 5: Analisis File PCAP (Jika disediakan) <br >
     # Install tshark (Wireshark CLI) <br >
     sudo apt install tshark -y <br >
@@ -122,9 +131,11 @@ Waktu: 75 Menit | Topik: Domain 5 - Identity & Access Management & Domain 7 - Se
     Melakukan investigasi insiden SSH brute force
 
 📋 Langkah-Langkah Pengerjaan <br >
+
 Langkah 1: Persiapan & Analisis Log <br >
     # Lihat isi log <br >
     cat auth.log <br >
+
 Langkah 2: Identifikasi Serangan Brute Force <br >
     # Cari semua percobaan login gagal <br >
     grep "Failed password" auth.log <br >
@@ -135,18 +146,21 @@ Langkah 2: Identifikasi Serangan Brute Force <br >
     # Cari IP penyerang
     grep "Failed password" auth.log | awk '{print $(NF-3)}' | sort | uniq -c
 Pertanyaan: Dari IP mana serangan berasal? Berapa kali percobaan? <br >
+
 Langkah 3: Identifikasi Login Berhasil <br >
     # Cari login yang berhasil <br >
     grep "Accepted password" auth.log <br >
     
     # Ekstrak IP dan waktu login berhasil
     grep "Accepted password" auth.log | awk '{print $1, $2, $3, $(NF-3)}'
+
 Langkah 4: Analisis Timeline Insiden <br >
     # Buat timeline lengkap aktivitas penyerang <br >
     grep "10.0.0.99" auth.log | sort <br >
     
     # Hitung durasi serangan (dari login pertama sampai terakhir)
     # Gunakan perintah date untuk konversi waktu
+
 Langkah 5: Live SSH Forensics pada Victim Server <br >
     # Login ke victim server via SSH <br >
     ssh -p 2222 admin@ipserver <br >
@@ -172,6 +186,7 @@ Langkah 5: Live SSH Forensics pada Victim Server <br >
     
     # Keluar dari SSH
     exit
+
 Langkah 6: Simulasi Incident Response <br >
     # Di terminal lokal, buat laporan insiden <br >
     cat > laporan_insiden.txt << EOF <br >
@@ -211,7 +226,9 @@ Waktu: 120 Menit | Topik: Domain 8 - Software Development Security (Komprehensif
 
 📋 Skenario Misi <br >
 "Anda adalah tim Incident Response. Server DVWA terindikasi telah diretas. Gunakan semua skill Anda untuk: (1) Mengidentifikasi kerentanan, (2) Mengeksploitasi untuk mendapatkan akses, (3) Melakukan lateral movement ke server backend, dan (4) Menemukan bukti eksfiltrasi data." <br >
+
 TAHAP 1: Reconnaissance & Vulnerability Assessment <br >
+
 TAHAP 2: Web Exploitation - SQL Injection <br >
 
     Buka browser: http://103.89.3.71:8080
@@ -222,19 +239,23 @@ TAHAP 2: Web Exploitation - SQL Injection <br >
 Coba payload berikut di kolom "User ID": ' OR '1'='1 <br >
 Klik Submit. Jika berhasil, semua user akan muncul. <br >
 Payload lanjutan untuk ekstrak database: ' UNION SELECT user,password FROM users# <br >
+
 TAHAP 3: Command Injection <br >
 
     Klik menu Command Injection
     Coba payload: whoami, cat /etc/passwd dan ls -la /var/www/html/
+
 TAHAP 4: File Inclusion (RFI/LFI) <br >
 
     Klik menu File Inclusion
     Coba payload LFI: file:///etc/passwd atau ../../../etc/passwd
 Coba payload RFI (jika allow_url_include sudah diaktifkan): <br >
+
 TAHAP 5: Lateral Movement ke Victim Server <br >
     # Gunakan kredensial yang didapat dari SQLi untuk SSH <br >
     ssh -p 2222 admin@ipserver <br >
     # Password:  (atau password yang ditemukan dari SQLi) <br >
+
 TAHAP 6: Post-Exploitation & Evidence Collection <br >
 Setelah berhasil SSH ke victim server: <br >
 # 1. Cari file flag tersembunyi <br >
@@ -242,6 +263,7 @@ Setelah berhasil SSH ke victim server: <br >
 # 3. Cek bukti eksfiltrasi <br >
 # 4. Cek cronjob mencurigakan <br >
 # 5. Cek user mencurigakan <br >
+
 TAHAP 7: Remediation & Reporting <br >
       # Buat laporan akhir <br >
       cat > laporan_final.txt << EOF <br >
