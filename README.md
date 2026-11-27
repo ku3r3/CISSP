@@ -258,13 +258,15 @@ TAHAP 5: Lateral Movement ke Victim Server <br >
 
 TAHAP 6: Post-Exploitation & Evidence Collection <br >
 Setelah berhasil SSH ke victim server: <br >
-# 1. Cari file flag tersembunyi <br >
-# 2. Baca flag jika ditemukan <br >
-# 3. Cek bukti eksfiltrasi <br >
-# 4. Cek cronjob mencurigakan <br >
-# 5. Cek user mencurigakan <br >
+    
+    # 1. Cari file flag tersembunyi <br >
+    # 2. Baca flag jika ditemukan <br >
+    # 3. Cek bukti eksfiltrasi <br >
+    # 4. Cek cronjob mencurigakan <br >
+    # 5. Cek user mencurigakan <br >
 
 TAHAP 7: Remediation & Reporting <br >
+      
       # Buat laporan akhir <br >
       cat > laporan_final.txt << EOF <br >
       LAPORAN FINAL - OPERATION: SHADOW BREACH <br >
