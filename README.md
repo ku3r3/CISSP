@@ -115,6 +115,8 @@ Langkah 5: Analisis File PCAP (Jika disediakan) <br >
     
     # Ekstrak data form
     tshark -r /home/ctf-lab/day3/network.pcap -Y "http contains password" -T fields -e http.file_data
+    jika perintah di atas tidak bisa menampilkan password bisa menggunakan perintah lainnya
+    tshark -r /home/ctf-lab/day3/network.pcap -Y "http" | grep -i "password"
 
 📝 Pertanyaan Refleksi <br >
 
