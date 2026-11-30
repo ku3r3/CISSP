@@ -180,6 +180,12 @@ Langkah 5: Live SSH Forensics pada Victim Server <br >
     
     # 4. Cek koneksi jaringan aktif
     netstat -tulnp 2>/dev/null || ss -tulnp
+    jika tidak bisa jalan bisa menggunakan perintah
+    cat /proc/net/tcp
+    kalau mau tanpa coloumn biar lebih mudah dipahami port berapa yang Listen bisa menggunakan perintah
+    cat /proc/net/tcp | awk '$4 == "0A" {print $2}' | cut -d: -f2 | while read port; do
+      printf "Port: %d\n" "0x$port"
+    done
     
     # 5. Cek proses yang berjalan
     ps aux
