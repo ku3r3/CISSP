@@ -119,7 +119,7 @@ Langkah 5: Analisis File PCAP (Jika disediakan) <br >
     tshark -r /home/ctf-lab/day3/network.pcap -Y "http" | grep -i "password"
     jika kita mencoba mencari informasi yang mencurigakan dengan command dibawah ini:
     tshark -r /home/ctf-lab/day3/network.pcap -Y "http.request.method == POST" -T fields -e http.file_data
-    dan yang keluar kode hash maka kita bisa gunakan perintah 
+    dan yang keluar kode hexacode maka kita bisa gunakan perintah 
     strings /home/ctf-lab/day3/network.pcap | grep -i "FLAG"
     
 
